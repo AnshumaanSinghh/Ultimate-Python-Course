@@ -1,0 +1,64 @@
+# pyproject.toml - the single configuration file for a modern Python project.
+# This is a REFERENCE example for Day 40. Nothing here is installed when you
+# run the lesson. To try it for real (inside a virtual environment!):
+#     cd example_project
+#     python -m pip install -e .        # "editable" install of this package
+#     greet Ana                         # the command defined in [project.scripts]
+
+# ---------------------------------------------------------------------------
+# HOW to build the package (PEP 517/518). pip reads this first.
+# ---------------------------------------------------------------------------
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+# ---------------------------------------------------------------------------
+# WHAT the package is (PEP 621 metadata).
+# ---------------------------------------------------------------------------
+[project]
+name = "greetkit"
+version = "1.2.0"                       # MAJOR.MINOR.PATCH (semantic versioning)
+description = "A tiny example package that greets people."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Your Name" }]
+keywords = ["example", "greeting"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+
+# Runtime dependencies: use RANGES here (a library must play nicely with others).
+dependencies = [
+    "colorama>=0.4,<1.0",               # coloured terminal text
+]
+
+# Optional extras:  pip install "greetkit[dev]"
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "mypy>=1.8",
+    "ruff>=0.4",
+]
+
+# Console commands created on install:  greet -> greetkit.cli:main()
+[project.scripts]
+greet = "greetkit.cli:main"
+
+# ---------------------------------------------------------------------------
+# Tool configuration lives here too, so there's one file to look at.
+# ---------------------------------------------------------------------------
+[tool.setuptools.packages.find]
+where = ["src"]                         # the "src layout" (see the Day 40 README)
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

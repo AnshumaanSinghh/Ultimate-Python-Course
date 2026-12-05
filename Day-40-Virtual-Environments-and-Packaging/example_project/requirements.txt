@@ -1,0 +1,11 @@
+# requirements.txt - EXACT versions for reproducible installs of an APPLICATION.
+# Generated with:   python -m pip freeze > requirements.txt
+# Installed with:   python -m pip install -r requirements.txt
+#
+# Format: one requirement per line. Lines starting with # are comments.
+colorama==0.4.6
+requests==2.32.3
+certifi==2024.8.30          # (a dependency OF requests - freeze lists those too)
+charset-normalizer==3.3.2
+idna==3.10
+urllib3==2.2.3
